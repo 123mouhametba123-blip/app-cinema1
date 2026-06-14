@@ -1,0 +1,26 @@
+{
+  "utilisateurs": [
+    {
+      "nom": "Ba",
+      "prenom": "Mouhamed",
+      "email": "test@example.com",
+      "motdepasse": "123456",
+      "id": "zDMijTkjnDo"
+    },
+    {
+      "nom": "2025",
+      "prenom": "bac",
+      "email": "bac@gmail.com",
+      "motdepasse": "bac2025",
+      "id": "yVIOv10Ocjk"
+    },
+    {
+      "nom": "moustapha",
+      "prenom": "Mouhamadou",
+      "email": "123mouhametba123@gmail.com",
+      "motdepasse": "mouha2007b",
+      "id": "5mJ_uVe_gqI"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
