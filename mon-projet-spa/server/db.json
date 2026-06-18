@@ -20,6 +20,34 @@
       "email": "123mouhametba123@gmail.com",
       "motdepasse": "mouha2007b",
       "id": "5mJ_uVe_gqI"
+    },
+    {
+      "nom": "BA",
+      "prenom": "Moussa",
+      "email": "moussa@gmail.com",
+      "motdepasse": "123456",
+      "id": "SoQiCpSnQp8"
+    },
+    {
+      "nom": "sall",
+      "prenom": "awa",
+      "email": "awa@gmail.com",
+      "motdepasse": "awa123",
+      "id": "Ycm4yeXWKUs"
+    },
+    {
+      "nom": "samba",
+      "prenom": "lena",
+      "email": "iamlenasamba@gmail.com",
+      "motdepasse": "Sokhnadiouf6",
+      "id": "mM72roPEJ90"
+    },
+    {
+      "nom": "ba",
+      "prenom": "mouhamed",
+      "email": "123@gmail.com",
+      "motdepasse": "mouha2007b",
+      "id": "6Ys8jh1Jq4E"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

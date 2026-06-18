@@ -1,4 +1,3 @@
-// src/pages/Principale/Principale.js
 import { injectStyles, cssCommun, cssPrincipale } from '../../styles.js';
 import { getSession, clearSession } from '../../auth.js';
 import { navigate } from '../../router.js';
@@ -36,7 +35,7 @@ const renderFilms = () => {
           <span class="genre">${f.genre}</span>
           <span class="duree">${f.duree}</span>
         </div>
-        <button class="btn-reserver">Réserver</button>
+        <button class="btn-reserver" data-film="${encodeURIComponent(f.titre)}">Réserver</button>
       </div>
     </div>
   `).join('');
@@ -48,7 +47,6 @@ const Principale = () => {
   injectStyles('style-commun', cssCommun);
   injectStyles('style-principale', cssPrincipale);
 
-  // Réinitialiser l'état à chaque chargement de la page
   genreActif     = 'Tous';
   rechercheActif = '';
   filmAffiches   = PAR_PAGE;
@@ -57,13 +55,15 @@ const Principale = () => {
   const initiale = session ? session.prenom.charAt(0).toUpperCase() : 'U';
 
   return `
-    <div>
+    <div style="display: flex; flex-direction: column; min-height: 100vh; background: var(--bg);">
       <nav class="navbar">
-        <a class="logo" href="#">CinéPrestige</a>
+        <a class="logo" href="#/Acceuil">CinéPrestige</a>
         <ul class="menu">
-          <li><a href="#" class="actif">Films</a></li>
-          <li><a href="#">Séries</a></li>
+          <li><a href="#/Acceuil">Acceuil</a></li>
+          <li><a href="#/principale" class="actif">Films</a></li>
+          <li><a href="#/series">Séries</a></li>
           <li><a href="#">Ma Liste</a></li>
+          <li><a href="#/reservation">Réserver</a></li>
         </ul>
         <div class="navbar-droite">
           <input class="recherche" id="champ-recherche" type="text" placeholder="Rechercher des films…" />
@@ -73,40 +73,45 @@ const Principale = () => {
         </div>
       </nav>
 
-      <main class="contenu">
+      <main class="contenu" style="flex: 1;">
         <div class="titre-page">
-          <h1>Films et séries disponibles</h1>
-          <p>Explorez notre sélection exclusive de chefs-d'œuvre cinématographiques.</p>
+          <h1>Découvrez nos Films</h1>
+          <p>Une sélection exclusive de chefs-d'œuvre cinématographiques. Filtrez par genre et trouvez votre film parfait.</p>
         </div>
 
-        <div class="filtres" id="filtres">
-          <span class="filtre actif" data-genre="Tous">Tous</span>
-          <span class="filtre" data-genre="Action">Action</span>
-          <span class="filtre" data-genre="Sci-Fi">Sci-Fi</span>
-          <span class="filtre" data-genre="Drame">Drame</span>
-          <span class="filtre" data-genre="Comédie">Comédie</span>
-          <span class="filtre" data-genre="Horreur">Horreur</span>
-          <span class="filtre" data-genre="Thriller">Thriller</span>
-          <span class="filtre" data-genre="Fantasy">Fantasy</span>
+        <div style="margin-bottom: 32px;">
+          <div style="margin-bottom: 12px; color: var(--gris); font-size: 0.9rem; font-weight: 500;">Filtrer par genre:</div>
+          <div class="filtres" id="filtres">
+            <button class="filtre actif" data-genre="Tous">Tous</button>
+            <button class="filtre" data-genre="Action">Action</button>
+            <button class="filtre" data-genre="Sci-Fi">Sci-Fi</button>
+            <button class="filtre" data-genre="Drame">Drame</button>
+            <button class="filtre" data-genre="Comédie">Comédie</button>
+            <button class="filtre" data-genre="Horreur">Horreur</button>
+            <button class="filtre" data-genre="Thriller">Thriller</button>
+            <button class="filtre" data-genre="Fantasy">Fantasy</button>
+          </div>
         </div>
 
         <div class="grille" id="grille-films"></div>
 
-        <button class="btn-voir-plus" id="btn-plus">Voir plus</button>
+        <div style="display: flex; justify-content: center; margin-top: 40px;">
+          <button class="btn-voir-plus" id="btn-plus">Voir plus</button>
+        </div>
       </main>
 
-      <footer>
+      <footer style="background: var(--surface); border-top: 1px solid var(--bordure); margin-top: 40px;">
         <div class="footer-contenu">
           <div class="footer-marque">
             <span class="logo-footer">CinéPrestige</span>
             <p>© 2026 CinéPrestige. Tous droits réservés.</p>
           </div>
           <nav class="footer-liens">
+            <a href="#/Acceuil">Acceuil</a>
             <a href="#">À Propos</a>
-            <a href="#">Conditions d'utilisation</a>
+            <a href="#">Conditions</a>
             <a href="#">Confidentialité</a>
             <a href="#">Aide</a>
-            <a href="#">Contact</a>
           </nav>
           <div class="footer-icones">
             <a href="#" title="Globe">🌐</a>
@@ -150,6 +155,14 @@ Principale.afterRender = () => {
     genreActif   = filtre.dataset.genre;
     filmAffiches = PAR_PAGE;
     renderFilms();
+  });
+
+  // Réserver un film
+  document.getElementById('grille-films')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.btn-reserver');
+    if (!btn) return;
+    const film  = btn.dataset.film;
+    if (film) navigate(`/reservation?film=${film}`);
   });
 
   // Voir plus

@@ -30,3 +30,5 @@ NotFound.afterRender = () => {
 };
 
 export default NotFound;
+
+export default NotFound;

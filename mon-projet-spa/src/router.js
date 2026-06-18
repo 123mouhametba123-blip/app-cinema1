@@ -4,13 +4,21 @@ const routes = {
   '/':            'Inscription',
   '/connexion':   'Connexion',
   '/principale':  'Principale',
+  '/series':      'Series',
+  '/reservation': 'Reservation',
+  '/Acceuil':    'Acceuil',
+};
+
+const getRoutePath = (fullPath) => {
+  return fullPath.split('?')[0] || '/';
 };
 
 const render = async (path) => {
   const app = document.getElementById('app');
   if (!app) return;
 
-  const pageName = routes[path];
+  const routePath = getRoutePath(path);
+  const pageName = routes[routePath];
 
   let pageModule;
 

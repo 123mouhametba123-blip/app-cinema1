@@ -19,7 +19,6 @@ export const clearSession = () => {
   localStorage.removeItem('cp_session');
 };
 
-// ===== Auth (désormais côté serveur json-server) =====
 export const apiListerUtilisateurs = async (query = '') => {
   const url = `${API_BASE}/utilisateurs${query ? `?${query}` : ''}`;
   const res = await fetch(url);
@@ -44,10 +43,15 @@ export const apiEmailExiste = async (email) => {
 };
 
 export const apiVerifierConnexion = async ({ email, mdp }) => {
-  // json-server permet /utilisateurs?email=...&motdepasse=...
+  // Filtrer par email d'abord, puis vérifier le mdp
   const liste = await apiListerUtilisateurs(
-    `email=${encodeURIComponent(email)}&motdepasse=${encodeURIComponent(mdp)}`
+    `email=${encodeURIComponent(email)}`
   );
-  return Array.isArray(liste) ? liste[0] || null : null;
+  
+  if (!Array.isArray(liste) || liste.length === 0) return null;
+  
+  const user = liste[0];
+  // Vérifier le mot de passe
+  return user.motdepasse === mdp ? user : null;
 };
 

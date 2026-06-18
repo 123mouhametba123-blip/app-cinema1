@@ -44,6 +44,7 @@ const Inscription = () => {
         </p>
       </div>
     </div>
+    
   `;
 };
 
